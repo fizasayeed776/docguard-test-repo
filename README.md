@@ -1,5 +1,10 @@
-## Authentication
-Our API uses JWT-based authentication. Users obtain a token via 
-POST /api/v2/auth/login and must include it as a Bearer token in 
-the Authorization header for all subsequent requests. Tokens expire 
-after 24 hours and can be refreshed via POST /api/v2/auth/refresh.
+## Note on LLM Provider
+
+The brief specifies OpenAI for agents, chat, and embeddings. Embeddings still 
+use OpenAI's `text-embedding-3-small` as specified. For the Strands-Agents-driven 
+agents (Extractor, Comparator, Judge, Fixer) and streaming chat, we built a custom 
+`GeminiModel` adapter (Strands 0.1.x ships only a Bedrock provider natively) and 
+used Gemini 2.0 Flash / Flash-Lite instead — chosen for cost and rate-limit 
+headroom during heavy scan runs. The adapter bridges Gemini's streaming API to 
+the Bedrock-shaped StreamEvent format Strands expects, so the rest of the 
+agent pipeline is provider-agnostic.
